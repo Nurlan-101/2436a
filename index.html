@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2436a qrupu</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f6ef;--ink:#0a2b2a;--card:#fff;--amber:#ffb400;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#04151c;--ink:#e2fbf0;--card:#0b2830;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:hidden}
+header{position:relative;overflow:hidden;background:linear-gradient(#030b22,#0d4a63);color:#fff;text-align:center;padding:60px 6% 40px}
+h1{font-weight:900;font-size:clamp(4rem,20vw,10rem);line-height:1}
+h1 span{display:inline-block;animation:drop .8s both cubic-bezier(.2,1.6,.4,1),wave 3s ease-in-out infinite}
+@keyframes drop{from{opacity:0;transform:translateY(-120px) rotate(40deg)}}
+@keyframes wave{50%{translate:0 -10px}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1;scale:2}}
+.space{position:relative;width:min(320px,80vw);aspect-ratio:1;margin:30px auto 0}
+.earth{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(ellipse 30% 22% at 30% 35%,#3fbf6b 98%,#0000),radial-gradient(ellipse 22% 30% at 70% 65%,#3fbf6b 98%,#0000),#1976c9;box-shadow:inset -30px -20px 40px #0009,0 0 40px #5fd0ff99;animation:spin 20s linear infinite}
+.orbit{position:absolute;inset:0;border:1px dashed #ffffff55;border-radius:50%;animation:spin 7s linear infinite}
+.orbit b{position:absolute;top:-18px;left:45%;font-size:30px}
+.orbit.two{inset:8%;animation-duration:11s;animation-direction:reverse}
+@keyframes spin{to{rotate:360deg}}
+.jet{position:absolute;top:40px;left:0;font-size:40px;animation:fly 8s linear infinite}
+@keyframes fly{from{translate:-60px 80px}to{translate:110vw -100px}}
+section{padding:60px 6%;text-align:center}
+h2{font-size:clamp(1.5rem,4vw,2.4rem);margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.cards button{font:600 1.05rem Montserrat,sans-serif;color:var(--ink);background:var(--card);border:2px solid #2fae74;border-radius:20px;padding:28px 16px;cursor:pointer;transition:transform .7s}
+.cards button.on{transform:rotateY(360deg);background:var(--amber);color:#0a2540}
+.rv{opacity:0;transform:scale(.7);transition:.8s}.rv.in{opacity:1;transform:none}
+.leaf{position:fixed;top:-40px;pointer-events:none;animation:fall linear infinite;font-size:22px}
+@keyframes fall{to{translate:60px 110vh;rotate:360deg}}
+footer{padding:24px;text-align:center;background:var(--card);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.leaf,.jet{display:none}}
+</style></head><body>
+<header id="top"><div class="jet" aria-hidden="true">✈️</div>
+<h1 aria-label="2436a"><span>2</span><span>4</span><span>3</span><span>6</span><span>a</span></h1>
+<p>Aerokosmik fakültəsi, Ekologiya mühəndisliyi</p>
+<div class="space" aria-hidden="true"><div class="orbit"><b>🛰️</b></div><div class="orbit two"><b>🚀</b></div><div class="earth"></div></div>
+</header>
+<section class="rv"><h2>Biz kimik?</h2><p>Milli Aviasiya Akademiyasının 2436a qrupu. Səmanı öyrənirik, Yeri qoruyuruq.</p></section>
+<section class="rv"><h2>Bizim istiqamətlər</h2><p>Kartın üzərinə toxunun.</p><br>
+<div class="cards"><button>🌫️ Təmiz hava</button><button>💧 Təmiz su</button><button>♻️ Tullantıların idarəsi</button><button>🌱 Yaşıl aviasiya</button></div></section>
+<section class="rv"><h2>Yeni ilə qalan vaxt</h2><p id="ny" style="font-size:clamp(1.4rem,6vw,3rem);font-weight:900"></p></section>
+<section class="rv"><h2>Oyun: tullantıları yığ</h2><p>20 saniyə ərzində zibilə toxun. Xal: <b id="score">0</b>, vaxt: <b id="time">20</b></p><br>
+<div id="game" style="position:relative;height:300px;border-radius:20px;overflow:hidden;background:linear-gradient(#030b22,#0d4a63)"><button id="go" style="position:absolute;inset:0;margin:auto;width:160px;height:56px;border:0;border-radius:40px;background:#ffb400;color:#0a2540;font:600 1rem Montserrat,sans-serif;cursor:pointer">Başla</button></div></section>
+<section class="rv"><h2>Ekoloji viktorina</h2><p id="q" style="font-weight:600" aria-live="polite"></p><br><div class="cards" id="ans"></div></section>
+<footer>2436a, Milli Aviasiya Akademiyası</footer>
+<script>
+document.querySelectorAll('h1 span').forEach((s,i)=>s.style.animationDelay=`${i*.15}s,${1+i*.2}s`);
+function add(cls,parent,n,fn){for(let i=0;i<n;i++){const e=document.createElement('i');e.className=cls;fn(e,i);parent.append(e)}}
+add('star',document.getElementById('top'),50,e=>{e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s`});
+add('leaf',document.
