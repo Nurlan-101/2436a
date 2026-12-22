@@ -30,3 +30,4 @@ function add2(text,fn){const b=document.createElement('button');b.textContent=te
 function ask(){const box=$('ans');box.textContent='';
 if(qi==Q.length){$('q').textContent=`Nəticə: ${ok}/${Q.length}`;add2('Yenidən',()=>{qi=ok=0;ask()});return}
 $('q').textContent=Q[qi][0];Q[qi][1].forEach((a,i)=>add2(a,b=>{if(box.dataset.lock)return;box.dataset.lock=1;const right=i==Q[qi][2];if(right)ok++;b.textContent=(right?'✅ ':'❌ ')+a;box.children[Q[qi][2]].classList.add('on');setTimeout(()=>{delete box.dataset.lock;qi++;ask()},1200)}))}
+ask();
